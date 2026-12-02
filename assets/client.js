@@ -4,7 +4,7 @@
   const main = document.querySelector('main[data-client]');
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const fmtName = { v: '9:16', h: '16:9', s: '1:1' };
-  const ytLoop = id => `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&mute=1&loop=1&playlist=${id}&rel=0&modestbranding=1&playsinline=1`;
+  const ytLoop = (id, start) => `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&mute=1&loop=1&playlist=${id}&rel=0&modestbranding=1&playsinline=1${start ? '&start=' + start : ''}`;
   const frameTag = (src, title) => `<iframe src="${src}" title="${esc(title)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
 
   if (main && window.PORTFOLIO) {
@@ -21,7 +21,7 @@
         <div class="c-reel-screen"></div>
         <div class="c-reel-bottom"><span>${mine.length} EDITS ON THIS PAGE</span><a href="#edits">SEE THE WORK ↓</a></div>`;
       const screen = hero.querySelector('.c-reel-screen');
-      if (d.heroYt) screen.innerHTML = frameTag(ytLoop(d.heroYt), d.heroTitle || C[key].name);
+      if (d.heroYt) screen.innerHTML = frameTag(ytLoop(d.heroYt, d.heroStart), d.heroTitle || C[key].name);
       else if (d.heroGd) screen.innerHTML = frameTag(`https://drive.google.com/file/d/${d.heroGd}/preview`, d.heroTitle || C[key].name);
       else {
         screen.innerHTML = '<video muted autoplay loop playsinline preload="auto"></video>';
