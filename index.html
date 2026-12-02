@@ -64,17 +64,17 @@ section{border-color:var(--line)}.section-head h2,.about-text h2{color:var(--tex
 .inline-link{color:var(--text);border-bottom:1px solid var(--accent);font-weight:600}.inline-link:hover{color:var(--accent)}
 .origin-links{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:6px 0 18px}.origin{display:block;border:1px solid rgba(36,33,30,.22);background:#FFF9EF;padding:16px 18px;border-radius:4px;box-shadow:4px 5px 0 rgba(36,33,30,.12);transition:.2s}.origin:hover{transform:translateY(-3px);box-shadow:7px 8px 0 rgba(233,101,43,.25)}.origin small{display:block;font:500 9px "DM Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}.origin strong{display:block;font:800 20px Manrope,sans-serif;letter-spacing:-.05em;margin-top:5px;color:var(--text)}.origin span{font-size:12px;color:var(--muted)}
 @media(max-width:560px){.origin-links{grid-template-columns:1fr}}
-.about-side{display:flex;flex-direction:column;gap:34px}
-.gaming-mark{background:linear-gradient(145deg,#F28A4B,#E9652B);color:#292522;border-radius:4px;box-shadow:9px 9px 0 #292522;padding:28px;position:relative;overflow:hidden;min-height:250px;display:flex;flex-direction:column;justify-content:space-between;gap:22px}
-.gaming-mark:after{content:"";position:absolute;right:-34px;bottom:-54px;width:290px;height:320px;background:#292522;opacity:.12;-webkit-mask:url(assets/img/visage-mark.png) center/contain no-repeat;mask:url(assets/img/visage-mark.png) center/contain no-repeat;transform:rotate(-8deg);pointer-events:none}
-.gaming-mark .mono{font-size:10px;position:relative;z-index:1}
-.gaming-mark strong{font:800 34px/1 Manrope,sans-serif;letter-spacing:-.07em;max-width:240px;position:relative;z-index:1}
-.gaming-links{display:grid;gap:10px;position:relative;z-index:1;max-width:330px}
-.gaming-links a{display:flex;justify-content:space-between;align-items:center;gap:12px;background:rgba(255,249,239,.94);border:1px solid #292522;border-radius:3px;padding:11px 14px;transition:.2s}
-.gaming-links a:hover{transform:translateX(4px);background:#FFF9EF}
-.gaming-links small{display:block;font:500 9px "DM Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:#a8451a}
-.gaming-links b{display:block;font:800 19px Manrope,sans-serif;letter-spacing:-.05em}
-.gaming-links i{font-style:normal;font-weight:700}
+.about-side{display:flex;flex-direction:column;gap:22px}
+.channel-cards{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.channel-card{position:relative;overflow:hidden;display:block;background:#FFF9EF;border:1px solid rgba(36,33,30,.22);border-radius:4px;box-shadow:5px 6px 0 rgba(36,33,30,.12);padding:16px 18px 20px;min-height:128px;transition:transform .2s,box-shadow .2s}
+.channel-card:hover{transform:translateY(-3px);box-shadow:8px 9px 0 rgba(233,101,43,.25)}
+.channel-card small{display:block;font:500 9px "DM Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);position:relative;z-index:1}
+.channel-card strong{display:block;font:800 20px Manrope,sans-serif;letter-spacing:-.05em;margin-top:6px;color:var(--text);position:relative;z-index:1}
+.channel-card span{display:block;font-size:12px;color:var(--muted);margin-top:4px;max-width:68%;position:relative;z-index:1}
+.cc-mark{position:absolute;right:-12px;bottom:-16px;width:104px;height:104px;background:#C4541F;opacity:.3;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat;transform:rotate(-8deg);transition:opacity .2s,transform .2s;pointer-events:none}
+.channel-card:hover .cc-mark{opacity:.42;transform:rotate(-4deg) scale(1.05)}
+.cc-visage{--m:url(assets/img/visage-mark.png)}.cc-heavenly{--m:url(assets/img/heavenly-mark.png);width:124px;right:-18px}
+@media(max-width:420px){.channel-cards{grid-template-columns:1fr}}
 .cta-panel{background:#E9652B;color:white;border-radius:4px;box-shadow:10px 10px 0 #292522}.cta-panel .eyebrow{color:#3E2117}.cta-panel .eyebrow:before{background:#3E2117}.cta-panel p{color:#4B281B}.cta-panel .btn{background:#292522;color:#fff}
 footer{color:var(--muted)}.footer-links a:hover,.nav-links a:hover{color:var(--accent)}
 .menu-btn{color:var(--text);border-color:var(--line)}
@@ -246,11 +246,10 @@ section[id]{scroll-margin-top:118px}
 <section id="about"><div class="wrap about-grid">
 <div class="about-side">
 <div class="about-mark reveal"><span class="mono">CARL CREATIVES / VIDEO EDITOR</span><strong>Good stories deserve to be told well.</strong><span class="mono">PHILIPPINES · AVAILABLE FOR REMOTE WORK</span></div>
-<div class="gaming-mark reveal"><span class="mono">WHERE IT STARTED / MY GAMING CHANNELS</span><strong>Editing started as play.</strong>
-<div class="gaming-links">
-<a href="https://www.youtube.com/@VisageGaming" target="_blank" rel="noopener"><span><small>Minecraft · 80 videos</small><b>Visage Gaming</b></span><i>↗</i></a>
-<a href="https://www.youtube.com/@heavenlyplays6737/featured" target="_blank" rel="noopener"><span><small>GTA V · builds &amp; montages</small><b>Heavenly Plays</b></span><i>↗</i></a>
-</div></div>
+<div class="channel-cards reveal">
+<a class="channel-card" href="https://www.youtube.com/@VisageGaming" target="_blank" rel="noopener"><small>Where it started · Minecraft</small><strong>Visage Gaming ↗</strong><span>80 videos · datapacks &amp; devlogs</span><i class="cc-mark cc-visage" aria-hidden="true"></i></a>
+<a class="channel-card" href="https://www.youtube.com/@heavenlyplays6737/featured" target="_blank" rel="noopener"><small>Gaming edits · GTA V</small><strong>Heavenly Plays ↗</strong><span>Builds, outfits &amp; montages</span><i class="cc-mark cc-heavenly" aria-hidden="true"></i></a>
+</div>
 </div>
 <div class="about-text reveal"><div class="eyebrow">A little about me</div><h2>Hey, I'm Carl.</h2>
 <p>I'm a freelance video editor with over 1.5 years of professional experience and several years of editing YouTube videos as a hobby. I've worked with agencies, creators, and brands across different formats and industries.</p>
