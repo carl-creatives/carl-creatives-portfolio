@@ -9,15 +9,14 @@ clients/*.html             one page per client (edits grouped by category, newes
 assets/portfolio.js        THE LIST OF EVERY VIDEO - gallery and client pages are built from it
 assets/video/showreel.mp4  the motion-graphics showreel (1:40, 1080p)
 assets/video/*.mp4         the few edits that are not on Google Drive (Shofs Reels, Musikschule, ...)
-assets/preview/*.mp4       5-second silent hover previews (~100 KB each)
 assets/hero/*.mp4          looping header clips for the client pages
 assets/img/*.jpg           posters / thumbnails
 assets/client.css|js       shared styles + script for client pages
-_build/                    scripts that regenerate the reel, previews and web clips (not published)
+_build/                    scripts that regenerate the reel and the 1080p videos (not published)
 ```
 
 ## Where the videos play from
-Every edit plays **inside its own card** (no popups) and shows a silent preview on hover.
+Every edit plays **inside its own card** (no popups) and plays muted from the start (the hook/intro) on hover.
 - **1080p files (most edits):** stored in the Cloudflare R2 bucket `carl-portfolio` and served by the Worker
   `https://carl-videos.cjbelardo-creatives.workers.dev/<id>.mp4` (code in `_build/r2-worker`). Entries with `cdn: 1` in
   portfolio.js play from there. The bucket's own r2.dev address is blocked by some ISPs, which is why the Worker exists.
