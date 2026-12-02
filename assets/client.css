@@ -133,3 +133,14 @@ footer{padding:30px 0;color:var(--muted);font-size:11px}.footer-inner{display:fl
 .cmodal-close{position:fixed;top:18px;right:18px;font:500 10px "DM Mono",monospace;letter-spacing:.1em;background:#F5F0E6;border:1px solid #24211E;color:#24211E;padding:9px 12px;border-radius:3px;cursor:pointer;z-index:61}
 .cmodal-close:hover{background:#24211E;color:#F5F0E6}
 .cta-actions{display:flex;flex-direction:column;gap:10px}.cta .btn-li{background:#FFF9EF;color:#292522;border:1px solid #292522}.footer-links{display:flex;gap:16px}.footer-links a:hover{color:var(--accent)}
+/* inline players (hover preview + play in place) */
+.pf-box{position:relative;display:block;width:100%;cursor:pointer;background:#1b1917}
+.pf-box .pf-poster{display:block;width:100%;height:100%;object-fit:cover}
+.edit.v .pf-box{aspect-ratio:9/16}.edit.s .pf-box{aspect-ratio:1/1}.edit.h .pf-box{aspect-ratio:16/9}
+.pf-layer{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;background:#000;z-index:2}
+.pf-prev{pointer-events:none;object-fit:cover}.pf-player{object-fit:contain;z-index:4}
+.pf-box.previewing .facade-play{opacity:0}.pf-box.playing .facade-play{display:none}.edit-media:has(.playing) .edit-year{display:none}
+.pf-box:hover .facade-play{transform:scale(1.1)}.pf-box:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.pf-box.noimg{background:repeating-linear-gradient(135deg,#2c2724 0 14px,#332d29 14px 28px)}.pf-box.noimg:after{content:attr(data-brand);position:absolute;left:14px;right:70px;bottom:12px;font:800 22px/1.05 Manrope,sans-serif;letter-spacing:-.05em;color:#F8F1E6}
+.pf-box .pf-player{object-fit:contain}.pf-box .pf-prev{object-fit:cover}
+.pf-layer.pf-yt{top:-18%;height:136%}

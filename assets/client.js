@@ -39,11 +39,7 @@
     const out = document.getElementById('clientEdits'), jump = document.getElementById('jump');
     const groups = window.CATEGORIES.map(c => ({ c, items: mine.filter(v => v.cats[0] === c.id).sort(PF.byNewest) })).filter(g => g.items.length);
     jump.innerHTML = groups.map((g, i) => `<a href="#cat-${g.c.id}"><b>0${i + 1}</b>${esc(g.c.label)}<i>${g.items.length}</i></a>`).join('');
-    const media = v => {
-      const file = PF.file(v);
-      if (file) return `<video controls playsinline preload="none" poster="${PF.poster(v)}" src="${file}"></video>`;
-      return `<button class="facade" data-brand="${esc(v.brand)}" data-src="${PF.embed(v, true)}" data-title="${esc(v.title)}" data-fmt="${v.fmt}" data-chip="${esc([v.kind, v.year].join(' · '))}" style="background-image:url('${PF.poster(v)}')" aria-label="Play ${esc(v.title)}"><span class="facade-play">▶</span><span class="facade-src">${v.yt ? 'YouTube' : 'Google Drive'}</span></button>`;
-    };
+    const media = v => `<div class="pf-box" data-id="${v.id}" data-brand="${esc(v.brand)}" tabindex="0" role="button" aria-label="Play ${esc(v.title)}"><img class="pf-poster" src="${PF.poster(v)}" alt="" loading="lazy" onerror="this.parentNode.classList.add('noimg');this.remove()"><span class="facade-play">▶</span></div>`;
     const cardHtml = v => `
       <article class="edit ${v.fmt}${v.star ? ' feature' : ''} reveal">
         <div class="edit-media">${media(v)}<span class="edit-year">${v.year}</span></div>
@@ -55,39 +51,18 @@
       const these = items.filter(v => v.fmt === f);
       return these.length ? `<div class="edits edits-${f}">${these.map(cardHtml).join('')}</div>` : '';
     }).join('');
-    const probe = (url, el) => { const i = new Image(); i.onerror = () => el.classList.add('noimg'); i.src = url; };
     out.innerHTML = groups.map((g, gi) => `<div class="cat-group" id="cat-${g.c.id}">
         <div class="cat-group-head reveal"><span class="cat-num">0${gi + 1} / ${String(g.items.length).padStart(2, '0')}</span><h3>${esc(g.c.label)}</h3><p>${esc(g.c.blurb)}</p><a href="../index.html#${g.c.id}" class="cat-all">All ${esc(g.c.short)} work ↗</a></div>
         ${rows(g.items)}</div>`).join('');
-    out.querySelectorAll('.facade').forEach(b => probe(b.style.backgroundImage.slice(5, -2), b));
   }
 
-  // Drive / YouTube edits open in a full-size player window (a Drive player squeezed into a small card is unusable)
-  const modal = document.createElement('div');
-  modal.className = 'cmodal'; modal.hidden = true; modal.setAttribute('role', 'dialog'); modal.setAttribute('aria-modal', 'true');
-  modal.innerHTML = '<button class="cmodal-close" type="button">CLOSE ✕</button><div class="cmodal-box"><div class="cmodal-frame"></div><div class="cmodal-cap"><span class="chip"></span><strong></strong></div></div>';
-  document.body.appendChild(modal);
-  const mFrame = modal.querySelector('.cmodal-frame');
-  let lastBtn = null;
-  const closeModal = () => { modal.hidden = true; mFrame.innerHTML = ''; document.body.style.overflow = ''; if (lastBtn) lastBtn.focus(); };
-  modal.querySelector('.cmodal-close').addEventListener('click', closeModal);
-  modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
-  document.addEventListener('keydown', e => { if (!modal.hidden && e.key === 'Escape') closeModal(); });
-
+  // edits play inside their own card: silent preview on hover, full video with sound on click (no popup)
+  if (main && window.PORTFOLIO) {
+    const byId = {}; window.PORTFOLIO.forEach(v => byId[v.id] = v);
+    document.querySelectorAll('.pf-box').forEach(b => PF.attach(b, byId[b.dataset.id]));
+  }
+  // channel playlist embeds (The Shofs, Mimi's Play Lab) load in place when clicked
   document.addEventListener('click', e => {
-    const f = e.target.closest('.facade');
-    if (f) {
-      lastBtn = f;
-      mFrame.className = 'cmodal-frame ' + (f.dataset.fmt || 'h');
-      mFrame.innerHTML = frameTag(f.dataset.src, f.dataset.title || 'Video player');
-      modal.querySelector('.cmodal-cap .chip').textContent = f.dataset.chip || '';
-      modal.querySelector('.cmodal-cap strong').textContent = f.dataset.title || '';
-      modal.hidden = false; document.body.style.overflow = 'hidden';
-      document.querySelectorAll('.edit video').forEach(v => v.pause());
-      modal.querySelector('.cmodal-close').focus();
-      return;
-    }
-    // channel playlist embeds (The Shofs, Mimi's Play Lab) stay inline - they are full width
     const b = e.target.closest('.yt-embed'); if (!b) return;
     const wrap = document.createElement('div'); wrap.className = 'yt-frame';
     wrap.innerHTML = frameTag(`https://www.youtube-nocookie.com/embed/videoseries?list=${b.dataset.list}&autoplay=1`, b.dataset.title || 'Video player');
@@ -96,7 +71,4 @@
   document.getElementById('year').textContent = new Date().getFullYear();
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } }), { threshold: .08 });
   document.querySelectorAll('.reveal').forEach(el => io.observe(el));
-  // Only one edit plays at a time (the muted header loop is left alone).
-  const vids = [...document.querySelectorAll('.edit video')];
-  vids.forEach(v => v.addEventListener('play', () => vids.forEach(o => { if (o !== v) o.pause(); })));
 })();

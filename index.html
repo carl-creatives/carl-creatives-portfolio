@@ -141,6 +141,11 @@ section[id]{scroll-margin-top:118px}
 .lb-frame.h{width:min(860px,calc(100vw - 400px));aspect-ratio:16/9}.lb-frame.v{height:min(calc(100vh - 48px),780px);aspect-ratio:9/16}.lb-frame.s{width:min(640px,calc(100vh - 48px),calc(100vw - 420px));aspect-ratio:1/1}
 .lb-client[hidden]{display:none}
 @keyframes gIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.pf-layer{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;background:#000;z-index:2}
+.g-media .pf-layer{opacity:1}.pf-layer.pf-yt{top:-18%;height:136%}.pf-prev{pointer-events:none;object-fit:cover}.pf-player{object-fit:contain;z-index:4}
+.g-media{cursor:pointer}.g-media:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.g-media.previewing .g-play{opacity:0}.g-media.playing .g-play,.g-media.playing .g-dur,.g-media.playing .g-year{display:none}
+a.g-client:hover{color:var(--accent)}
 .lightbox{position:fixed;inset:0;z-index:50;background:rgba(24,21,19,.82);backdrop-filter:blur(8px);display:grid;place-items:center;padding:24px}
 .lightbox[hidden]{display:none}
 .lb-panel{background:#F5F0E6;border-radius:4px;box-shadow:14px 14px 0 #E9652B;display:grid;grid-template-columns:minmax(0,auto) 330px;max-width:min(1180px,100%);max-height:calc(100vh - 48px);overflow:hidden}
@@ -283,16 +288,9 @@ section[id]{scroll-margin-top:118px}
 <a class="brand" href="#home">CARL<span>.</span>CREATIVES</a><span>© <span id="year"></span> Carl Creatives</span>
 <div class="footer-links"><a href="https://www.linkedin.com/in/joshua-belardo/" target="_blank" rel="noopener">LinkedIn ↗</a><a href="mailto:cjbelardo.creatives@gmail.com">Email ↗</a></div>
 </div></footer>
-<div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Video player">
-<button class="lb-close" id="lbClose">CLOSE ✕</button>
-<div class="lb-panel" id="lbPanel"><div class="lb-video"><video id="lbVideo" controls playsinline></video><div class="lb-frame" id="lbFrame" hidden></div></div>
-<div class="lb-info"><span class="g-chip" id="lbChip"></span><h3 id="lbTitle"></h3><p id="lbDesc"></p><div class="lb-skills" id="lbSkills"></div>
-<div class="lb-nav"><button id="lbPrev">← PREV</button><button id="lbNext">NEXT →</button></div>
-<a class="lb-client" id="lbClient" target="_blank" rel="noopener"></a></div></div>
-</div>
 <script src="assets/portfolio.js"></script>
 <script>
-/* ---- Portfolio gallery: category menu, filter tabs, mosaic, hover previews, lightbox ---- */
+/* ---- Portfolio gallery: category menu, filter tabs, mosaic, hover previews, inline players ---- */
 (function(){
   const cats = window.CATEGORIES, all = window.PORTFOLIO, clients = window.CLIENTS, PF = window.PF;
   const tabs = document.getElementById('catTabs'), gallery = document.getElementById('gallery');
@@ -323,9 +321,10 @@ section[id]{scroll-margin-top:118px}
   }
 
   function card(v, i){
-    return `<button class="g-card ${v.fmt}${v.star ? ' star' : ''}" data-i="${i}" style="animation-delay:${Math.min(i, 12) * 35}ms" aria-label="Play ${esc(v.title)}">
-      <span class="g-media" data-brand="${esc(v.brand)}"><img src="${PF.poster(v)}" alt="" loading="lazy" onerror="this.parentNode.classList.add('noimg');this.remove()">${PF.preview(v) ? '<video muted playsinline loop preload="none"></video>' : ''}<span class="g-play">▶</span>${v.dur ? `<span class="g-dur">${v.dur}</span>` : ''}<span class="g-year">${v.year}</span></span>
-      <span class="g-meta"><span class="g-chip">${esc(v.kind)} · ${esc(v.brand)}</span><strong>${esc(v.title)}</strong><span class="g-client">${esc(clients[v.client].name)}</span></span></button>`;
+    const c = clients[v.client];
+    return `<article class="g-card ${v.fmt}${v.star ? ' star' : ''}" data-i="${i}" style="animation-delay:${Math.min(i, 12) * 35}ms">
+      <div class="g-media" data-brand="${esc(v.brand)}" tabindex="0" role="button" aria-label="Play ${esc(v.title)}"><img src="${PF.poster(v)}" alt="" loading="lazy" onerror="this.parentNode.classList.add('noimg');this.remove()"><span class="g-play">▶</span>${v.dur ? `<span class="g-dur">${v.dur}</span>` : ''}<span class="g-year">${v.year}</span></div>
+      <span class="g-meta"><span class="g-chip">${esc(v.kind)} · ${esc(v.brand)}</span><strong>${esc(v.title)}</strong>${c.page ? `<a class="g-client" href="${c.page}" target="_blank" rel="noopener">${esc(c.name)} ↗</a>` : `<span class="g-client">${esc(c.name)}</span>`}</span></article>`;
   }
   function render(cat){
     current = cat;
@@ -357,45 +356,10 @@ section[id]{scroll-margin-top:118px}
   }
   let rT; addEventListener('resize', () => { clearTimeout(rT); rT = setTimeout(layoutMosaic, 120); });
   if (document.fonts) document.fonts.ready.then(layoutMosaic);
+  /* every card plays in place: silent preview on hover, full video with sound on click (no popup) */
   function bindCards(){
-    gallery.querySelectorAll('.g-card').forEach(el => {
-      const v = list[+el.dataset.i], vid = el.querySelector('video');
-      if (vid && matchMedia('(hover: hover)').matches) {
-        el.addEventListener('mouseenter', () => { if (!vid.src) vid.src = PF.preview(v); vid.currentTime = 0; vid.play().then(() => el.classList.add('previewing')).catch(() => {}); });
-        el.addEventListener('mouseleave', () => { vid.pause(); el.classList.remove('previewing'); });
-      }
-      el.addEventListener('click', () => open(+el.dataset.i));
-    });
+    gallery.querySelectorAll('.g-card').forEach(el => PF.attach(el.querySelector('.g-media'), list[+el.dataset.i]));
   }
-  // lightbox: local files play in <video>; Drive and YouTube in their own players
-  const lb = document.getElementById('lightbox'), lbv = document.getElementById('lbVideo'), panel = document.getElementById('lbPanel'), frame = document.getElementById('lbFrame');
-  let idx = 0, lastFocus = null;
-  function stopMedia(){ lbv.pause(); lbv.removeAttribute('src'); lbv.load(); frame.innerHTML = ''; }
-  function open(i){
-    idx = (i + list.length) % list.length; const v = list[idx];
-    lastFocus = lastFocus || document.activeElement;
-    stopMedia();
-    panel.className = 'lb-panel ' + v.fmt;
-    const file = PF.file(v);
-    lbv.hidden = !file; frame.hidden = !!file; frame.className = 'lb-frame ' + v.fmt;
-    if (file) { lbv.poster = PF.poster(v); lbv.src = file; lbv.play().catch(() => {}); }
-    else frame.innerHTML = `<iframe src="${PF.embed(v, true)}" title="${esc(v.title)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
-    document.getElementById('lbChip').textContent = [v.kind, v.kind.includes(':') ? '' : fmtName[v.fmt], v.dur, v.year].filter(Boolean).join(' · ');
-    document.getElementById('lbTitle').textContent = v.title;
-    document.getElementById('lbDesc').textContent = v.desc;
-    document.getElementById('lbSkills').innerHTML = v.skills.map(s => `<span>${esc(s)}</span>`).join('');
-    const cl = document.getElementById('lbClient'), c = clients[v.client];
-    cl.hidden = !c.page; cl.href = c.page || '#'; cl.textContent = `More ${c.name} work ↗`;
-    lb.hidden = false; document.body.style.overflow = 'hidden';
-    gallery.querySelectorAll('video').forEach(x => x.pause());
-    document.getElementById('lbClose').focus();
-  }
-  function close(){ stopMedia(); lb.hidden = true; document.body.style.overflow = ''; if (lastFocus) lastFocus.focus(); lastFocus = null; }
-  document.getElementById('lbClose').onclick = close;
-  document.getElementById('lbPrev').onclick = () => open(idx - 1);
-  document.getElementById('lbNext').onclick = () => open(idx + 1);
-  lb.addEventListener('click', e => { if (e.target === lb) close(); });
-  document.addEventListener('keydown', e => { if (lb.hidden) return; if (e.key === 'Escape') close(); if (e.key === 'ArrowRight') open(idx + 1); if (e.key === 'ArrowLeft') open(idx - 1); });
   // menu + tabs
   function go(cat, scroll){ render(cat); history.replaceState(null, '', cat === 'all' ? '#portfolio' : '#' + cat); if (scroll) document.getElementById('portfolio').scrollIntoView({behavior: 'smooth'}); }
   tabs.addEventListener('click', e => { const b = e.target.closest('.cat-tab'); if (b) go(b.dataset.cat, false); });

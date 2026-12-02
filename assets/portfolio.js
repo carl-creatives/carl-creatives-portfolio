@@ -223,6 +223,7 @@ window.PORTFOLIO = [
 /* helpers shared by the home page and the client pages */
 window.PF = {
   root: '',                                    // client pages set this to '../'
+  cdn: '',                                     // Cloudflare R2 public bucket URL, e.g. 'https://pub-xxxx.r2.dev/' (entries with cdn: 1 play from here)
   poster(v) {
     if (v.img) return this.root + 'assets/img/' + v.id + '.jpg';
     if (v.yt) return 'https://i.ytimg.com/vi/' + v.yt + '/hqdefault.jpg';
@@ -230,12 +231,69 @@ window.PF = {
     return '';
   },
   preview(v) { return v.prev ? this.root + 'assets/preview/' + v.id + '.mp4' : ''; },
-  file(v) { return !v.gd && !v.yt ? this.root + 'assets/video/' + v.id + '.mp4' : ''; },
+  /* a real video file (played in our own <video> player, full 1080p) - R2 first, then files in this repo */
+  file(v) {
+    if (v.cdn && this.cdn) return this.cdn + v.id + '.mp4';
+    return !v.gd && !v.yt ? this.root + 'assets/video/' + v.id + '.mp4' : '';
+  },
   embed(v, autoplay) {
-    if (v.yt) return 'https://www.youtube-nocookie.com/embed/' + v.yt + '?rel=0&modestbranding=1&playsinline=1' + (autoplay ? '&autoplay=1' : '');
+    if (v.yt) return 'https://www.youtube-nocookie.com/embed/' + v.yt + '?rel=0&modestbranding=1&playsinline=1&vq=hd1080' + (autoplay ? '&autoplay=1' : '');
     if (v.gd) return 'https://drive.google.com/file/d/' + v.gd + '/preview';
     return '';
+  },
+  ytPreview(v) {
+    return 'https://www.youtube-nocookie.com/embed/' + v.yt + '?autoplay=1&mute=1&controls=0&loop=1&playlist=' + v.yt +
+      '&start=' + (v.prevAt || 30) + '&modestbranding=1&playsinline=1&rel=0&disablekb=1&iv_load_policy=3&vq=hd720';
+  },
+  /* Inline player for one card: silent preview on hover, plays in place on click (no popup).
+     box = the card's media area (position: relative, holds the poster). */
+  attach(box, v) {
+    const self = this, canHover = window.matchMedia('(hover: hover)').matches;
+    let pv = null, timer = null;
+    const clear = () => { clearTimeout(timer); if (pv) { if (pv.pause) pv.pause(); pv.remove(); pv = null; } box.classList.remove('previewing'); };
+    if (canHover) {
+      box.addEventListener('mouseenter', () => {
+        if (box.classList.contains('playing') || pv) return;
+        const src = self.preview(v);
+        if (src) {
+          pv = document.createElement('video'); pv.className = 'pf-layer pf-prev'; pv.muted = true; pv.loop = true; pv.playsInline = true; pv.src = src;
+          box.appendChild(pv); pv.play().then(() => box.classList.add('previewing')).catch(() => {});
+        } else if (v.yt) {      // YouTube: a muted, control-less player starts after a short hover
+          timer = setTimeout(() => {
+            pv = document.createElement('iframe'); pv.className = 'pf-layer pf-prev pf-yt'; pv.tabIndex = -1; pv.allow = 'autoplay; encrypted-media';
+            pv.src = self.ytPreview(v); box.appendChild(pv); box.classList.add('previewing');
+          }, 250);
+        }
+      });
+      box.addEventListener('mouseleave', clear);
+    }
+    const play = e => {
+      if (box.classList.contains('playing')) return;
+      if (e) e.preventDefault();
+      clear();
+      const file = self.file(v); let el;
+      if (file) { el = document.createElement('video'); el.controls = true; el.playsInline = true; el.autoplay = true; el.preload = 'auto'; el.poster = self.poster(v); el.src = file; }
+      else {
+        el = document.createElement('iframe'); el.src = self.embed(v, true); el.title = v.title; el.allowFullscreen = true;
+        el.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; el.referrerPolicy = 'strict-origin-when-cross-origin';
+      }
+      el.className = 'pf-layer pf-player';
+      box.appendChild(el); box.classList.add('playing');
+      if (el.play) el.play().catch(() => {});
+      document.dispatchEvent(new CustomEvent('pf:play', { detail: box }));
+    };
+    box.addEventListener('click', play);
+    box.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') play(e); });
   },
   /* newest first, starred first within a year */
   byNewest(a, b) { return (b.year - a.year) || ((b.star ? 1 : 0) - (a.star ? 1 : 0)); }
 };
+/* only one video plays at a time: pause other files, unload other embedded players */
+document.addEventListener('pf:play', e => {
+  document.querySelectorAll('.playing').forEach(b => {
+    if (b === e.detail) return;
+    const p = b.querySelector('.pf-player'); if (!p) return;
+    if (p.tagName === 'VIDEO') p.pause(); else { p.remove(); b.classList.remove('playing'); }
+  });
+  document.querySelectorAll('video').forEach(x => { if (!x.closest('.playing') && !x.muted) x.pause(); });
+});
