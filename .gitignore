@@ -1,0 +1,5 @@
+# Build scripts and work files stay on this laptop; the site doesn't need them.
+_build/
+Thumbs.db
+desktop.ini
+.DS_Store
