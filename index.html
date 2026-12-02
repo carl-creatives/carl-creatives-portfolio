@@ -48,7 +48,7 @@ header{background:rgba(245,240,230,.9);border-bottom:1px solid var(--line)}
 .brand{font-size:19px;letter-spacing:-.08em}.brand span{color:var(--accent)}
 .nav-links{color:#51483F}.nav-cta{border:1px solid var(--text);color:var(--text)}.nav-cta:hover{background:var(--text);color:var(--bg)}
 .hero{padding:86px 0 68px;background:linear-gradient(120deg,rgba(255,255,255,.36),transparent 55%);overflow:hidden}
-.hero:after{content:"✳";font-size:clamp(220px,34vw,460px);line-height:1;right:-3%;top:12%;color:rgba(233,101,43,.07);font-family:serif}
+.hero:after{content:"►";font-size:clamp(220px,34vw,460px);line-height:1;right:-3%;top:12%;color:rgba(233,101,43,.07);font-family:serif}
 .hero-layout{display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:28px;position:relative;z-index:1}
 .hero-inner{max-width:650px}.hero h1{font-size:clamp(64px,8.5vw,112px);line-height:.86;letter-spacing:-.095em;margin:24px 0 25px}.hero h1 em{color:var(--accent)}
 .eyebrow{color:var(--accent)}.hero-copy{color:#5E554D;font-size:17px;font-weight:500}.btn{border-radius:3px}.btn-primary{background:var(--accent);color:#fff}.btn-secondary{border:1px solid var(--text);color:var(--text)}
@@ -60,6 +60,10 @@ section{border-color:var(--line)}.section-head h2,.about-text h2{color:var(--tex
 .services{border-color:var(--line)}.service{border-color:var(--line);background:rgba(255,249,239,.55);transition:background .2s,transform .2s}.service:nth-child(3n+2){background:#EFE4D6}.service:hover{background:#F8D9C5;transform:translateY(-4px)}.service h3{color:var(--text)}.service p{color:#6F655C}
 .about-mark{background:linear-gradient(145deg,#F28A4B,#E9652B);border-radius:4px;box-shadow:9px 9px 0 #292522}.about-text p{color:#62584F}.tag{border-color:var(--line);color:#51483F}.tool{border-color:var(--line);color:#51483F;background:rgba(255,249,239,.6)}.tool svg{color:var(--accent)}
 .step{border-color:var(--accent)}.step h3{color:var(--text)}.step p{color:var(--muted)}
+.cta-actions{display:flex;flex-direction:column;gap:10px;align-items:stretch}.cta-panel .btn-li{background:#FFF9EF;color:#292522;border:1px solid #292522}.btn-li svg{flex:none}
+.inline-link{color:var(--text);border-bottom:1px solid var(--accent);font-weight:600}.inline-link:hover{color:var(--accent)}
+.origin-links{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:6px 0 18px}.origin{display:block;border:1px solid rgba(36,33,30,.22);background:#FFF9EF;padding:16px 18px;border-radius:4px;box-shadow:4px 5px 0 rgba(36,33,30,.12);transition:.2s}.origin:hover{transform:translateY(-3px);box-shadow:7px 8px 0 rgba(233,101,43,.25)}.origin small{display:block;font:500 9px "DM Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}.origin strong{display:block;font:800 20px Manrope,sans-serif;letter-spacing:-.05em;margin-top:5px;color:var(--text)}.origin span{font-size:12px;color:var(--muted)}
+@media(max-width:560px){.origin-links{grid-template-columns:1fr}}
 .cta-panel{background:#E9652B;color:white;border-radius:4px;box-shadow:10px 10px 0 #292522}.cta-panel .eyebrow{color:#3E2117}.cta-panel .eyebrow:before{background:#3E2117}.cta-panel p{color:#4B281B}.cta-panel .btn{background:#292522;color:#fff}
 footer{color:var(--muted)}.footer-links a:hover,.nav-links a:hover{color:var(--accent)}
 .menu-btn{color:var(--text);border-color:var(--line)}
@@ -167,9 +171,9 @@ section[id]{scroll-margin-top:118px}
 </div>
 </div>
 <div class="hero-art" aria-label="Creative video editing collage">
-<div class="art-sticker">CUT TO<br>THE GOOD<br>PART <span>✳</span></div>
+<div class="art-sticker">CUT TO<br>THE GOOD<br>PART <span>►</span></div>
 <div class="art-frame"><div class="frame-top"><span>CC / EDIT SUITE</span><span>● REC</span></div><div class="frame-window"><div class="sun-disc"></div><div class="frame-horizon"></div><video class="reel-peek" src="assets/video/showreel-loop.mp4" poster="assets/img/showreel-poster.jpg" muted autoplay loop playsinline preload="metadata" aria-hidden="true"></video><a class="frame-play" href="#showreel" aria-label="Watch the showreel">▶</a><div class="frame-caption">STORY<br>IN MOTION.</div></div><div class="timeline"><i></i><i></i><i></i><i></i><i></i><b></b></div><div class="frame-bottom"><span>01:24:08:12</span><span>COLOR · SOUND · STORY</span></div></div>
-<div class="art-orbit">CREATIVE<br>BY NATURE ↗</div><div class="art-spark">✳</div>
+<div class="art-orbit">CREATIVE<br>BY NATURE ↗</div><div class="art-spark">●</div>
 </div>
 </div></section>
 
@@ -177,7 +181,7 @@ section[id]{scroll-margin-top:118px}
 <div class="section-head reveal"><div><div class="eyebrow">Showreel 2026</div><h2>Edits that do<br>the talking.</h2></div><p class="section-intro">100 seconds of motion graphics and real client work — ad creatives, organic Reels, YouTube, podcasts and interviews, every move cut to the beat.</p></div>
 <div class="reel reveal">
 <div class="reel-frame">
-<div class="reel-sticker">PRESS<br>PLAY<br>✳</div>
+<div class="reel-sticker">PRESS<br>PLAY<br>►</div>
 <div class="frame-top"><span>CC / SHOWREEL_2026.MP4</span><span>● 01:40</span></div>
 <video id="reelVideo" controls autoplay muted loop playsinline preload="auto" poster="assets/img/showreel-poster.jpg">
 <source src="assets/video/showreel.mp4" type="video/mp4">
@@ -233,6 +237,11 @@ section[id]{scroll-margin-top:118px}
 <div class="about-mark reveal"><span class="mono">CARL CREATIVES / VIDEO EDITOR</span><strong>Good stories deserve to be told well.</strong><span class="mono">PHILIPPINES · AVAILABLE FOR REMOTE WORK</span></div>
 <div class="about-text reveal"><div class="eyebrow">A little about me</div><h2>Hey, I'm Carl.</h2>
 <p>I'm a freelance video editor with over 1.5 years of professional experience and several years of editing YouTube videos as a hobby. I've worked with agencies, creators, and brands across different formats and industries.</p>
+<p>It started with my own gaming channels. On <a class="inline-link" href="https://www.youtube.com/@VisageGaming" target="_blank" rel="noopener">Visage Gaming</a> I built Minecraft datapacks and command contraptions, then filmed and edited the showcases and devlogs myself. On <a class="inline-link" href="https://www.youtube.com/@heavenlyplays6737/featured" target="_blank" rel="noopener">Heavenly Plays</a> I cut GTA V Online builds, outfit guides and cinematic montages. Those years of editing for fun taught me pacing, sound and what keeps people watching, and they turned into the work I do for clients today.</p>
+<div class="origin-links">
+<a class="origin" href="https://www.youtube.com/@VisageGaming" target="_blank" rel="noopener"><small>Where it started · Minecraft</small><strong>Visage Gaming ↗</strong><span>80 videos · datapacks, devlogs &amp; showcases</span></a>
+<a class="origin" href="https://www.youtube.com/@heavenlyplays6737/featured" target="_blank" rel="noopener"><small>Gaming edits · GTA V</small><strong>Heavenly Plays ↗</strong><span>Builds, outfit guides &amp; cinematic montages</span></a>
+</div>
 <p>My approach combines storytelling, pacing, sound design, and visual polish. I aim to be more than an editor behind the timeline—a reliable creative partner who helps take production off your plate so you can focus on creating and publishing consistently.</p>
 <div class="skill-list"><span class="tag">STORYTELLING & HOOKS</span><span class="tag">MOTION GRAPHICS</span><span class="tag">SOUND DESIGN</span><span class="tag">COLOR GRADING</span><span class="tag">YOUTUBE & INSTAGRAM</span><span class="tag">FAST TURNAROUNDS</span></div>
 <div class="tools">
@@ -255,12 +264,12 @@ section[id]{scroll-margin-top:118px}
 
 <section id="contact" style="border-bottom:0"><div class="wrap"><div class="cta-panel reveal">
 <div><div class="eyebrow">Have a project in mind?</div><h2>Let's make something worth watching.</h2><p>Need a consistent editing partner for your channel, brand, or next campaign? Let's talk about what you're building.</p></div>
-<a class="btn" href="mailto:cjbelardo.creatives@gmail.com?subject=Video%20Editing%20Inquiry">EMAIL ME ↗</a>
+<div class="cta-actions"><a class="btn" href="mailto:cjbelardo.creatives@gmail.com?subject=Video%20Editing%20Inquiry">EMAIL ME ↗</a><a class="btn btn-li" href="https://www.linkedin.com/in/joshua-belardo/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5.1c0-1.22-.02-2.79-1.7-2.79-1.7 0-1.96 1.33-1.96 2.7V21h-4z"/></svg>CONNECT ON LINKEDIN ↗</a></div>
 </div></div></section>
 </main>
 <footer><div class="wrap footer-inner">
 <a class="brand" href="#home">CARL<span>.</span>CREATIVES</a><span>© <span id="year"></span> Carl Creatives</span>
-<div class="footer-links"><a href="https://portfolio-belardo-editing.carrd.co/" target="_blank" rel="noopener">Portfolio ↗</a><a href="https://www.linkedin.com/in/joshua-belardo" target="_blank" rel="noopener">LinkedIn ↗</a><a href="mailto:cjbelardo.creatives@gmail.com">Email ↗</a></div>
+<div class="footer-links"><a href="https://portfolio-belardo-editing.carrd.co/" target="_blank" rel="noopener">Portfolio ↗</a><a href="https://www.linkedin.com/in/joshua-belardo/" target="_blank" rel="noopener">LinkedIn ↗</a><a href="mailto:cjbelardo.creatives@gmail.com">Email ↗</a></div>
 </div></footer>
 <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Video player">
 <button class="lb-close" id="lbClose">CLOSE ✕</button>
