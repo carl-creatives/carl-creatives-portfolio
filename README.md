@@ -36,7 +36,7 @@ and the list takes turns between clients (or brands, for ads) so no single clien
 
 ## Client page headers
 Set on each page's `<main>` tag: `data-hero-gd` (Drive id), `data-hero-yt` (YouTube id) or `data-hero-src` (a local loop).
-The Shofs use "1M Seeds" from Drive; Ryze uses the "Simple art of highly converting ads" YouTube video.
+The Shofs use "1M Seeds" from Drive; Ryze uses the "How we scaled clients to $200K/month" YouTube video.
 
 ## Showreel
 `_build\build-showreel.ps1` renders it; the edit itself (timings, clips, titles) is in `_build\reel\Reel.cs`.

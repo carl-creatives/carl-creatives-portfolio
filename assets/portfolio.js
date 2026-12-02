@@ -80,6 +80,8 @@ window.PORTFOLIO = [
     title: 'Gottlebe — Meta ad 4', desc: 'Another angle on the faceless-channel offer: studio talking head, proof graphics and a direct call to action.', skills: ['Ad structure', 'Graphics', 'CTA'] },
   { id: 'bc-gottlebe-ad7', client: 'bc', brand: 'Gottlebe', cats: ['ads'], fmt: 'h', gd: '1_1dOyTJboJSds8B_wWldxNlhYfFjXJU3', img: 1, prev: 1, dur: '2:00', kind: 'Meta ad', year: 2026,
     title: 'Gottlebe — webinar invite', desc: 'Polaroid story beats, Facebook UI pop-ups and a camera B-roll close carry a two-minute webinar ad.', skills: ['Story beats', 'UI pop-ups', 'CTA'] },
+  { id: 'bc-barbara-interview', client: 'bc', brand: 'Gottlebe', cats: ['interview', 'youtube'], fmt: 'h', img: 1, prev: 1, dur: '2:15', kind: 'Client interview · excerpt', year: 2025, star: true,
+    title: 'Gottlebe — client interview with Barbara', desc: 'A remote two-way interview with a student from the USA: split-screen layouts, yellow captions and a clean story arc from first doubt to first results.', skills: ['Interview edit', 'Split screen', 'Captions'] },
   { id: 'bc-musikschule', client: 'bc', brand: 'Banks Academy', cats: ['organic'], fmt: 'v', img: 1, prev: 1, dur: '2:17', kind: 'Instagram Reel', year: 2026, star: true,
     title: 'Musikschule — Marina’s story', desc: 'Comment call-outs, an animated revenue counter and an app-store mockup turn a sit-down story into a scroll-stopper.', skills: ['Captions', 'Motion graphics', 'Pacing'] },
   { id: 'bc-podcast', client: 'bc', brand: 'Banks Academy', cats: ['podcast', 'interview'], fmt: 'h', img: 1, prev: 1, dur: '1:15', kind: 'Podcast · excerpt', year: 2026, star: true,
@@ -102,7 +104,7 @@ window.PORTFOLIO = [
     title: 'Younger skin — Short', desc: 'The long-form idea cut into a vertical Short with a fast hook and captions.', skills: ['Shorts', 'Hook', 'Captions'] },
   { id: 'lp-gut-short', client: 'lp', brand: 'Longevity Protokoll', cats: ['youtube', 'organic'], fmt: 'v', gd: '1zgFci8gHTGz1KKOZKfKxX_J5QdUH30Xd', kind: 'YouTube Short', year: 2026,
     title: 'Gut health — Short', desc: 'A vertical cut-down of the gut-health episode built to drive viewers to the full video.', skills: ['Shorts', 'Captions'] },
-  { id: 'lp-ig-reel', client: 'lp', brand: 'Longevity Protokoll', cats: ['organic'], fmt: 'v', gd: '1NHOfp-u10tnhqhHpKvemx5c8TwiWyk7V', kind: 'Instagram Reel', year: 2025,
+  { id: 'lp-ig-reel', client: 'lp', brand: 'Longevity Protokoll', cats: ['organic'], fmt: 'v', gd: '1NHOfp-u10tnhqhHpKvemx5c8TwiWyk7V', kind: 'Instagram Reel', year: 2025, star: true,
     title: 'Longevity tip — Instagram Reel', desc: 'Short-form health advice with clean captions and B-roll for the brand’s Instagram.', skills: ['Captions', 'B-roll'] },
 
   // ---------- Recruit Society (via Banks Capital) ----------
@@ -154,8 +156,8 @@ window.PORTFOLIO = [
     title: 'Y-Caps — “They are so hard to tell”', desc: 'A red-screen hook, icon cards and hands-on product shots for a pill-bottle startup.', skills: ['Hook', 'Product shots'] },
   { id: 'ry-gldt-pro', client: 'ry', brand: 'Great Lakes Dog Training', cats: ['organic'], fmt: 'v', gd: '1Vqgzxzpr6qRRoQXpjDGyad4MFhwDGvDb', kind: 'Organic Reel', year: 2025,
     title: 'Getting your dog professionally trained', desc: 'An educational Reel answering the big question owners ask before booking.', skills: ['Education', 'Captions'] },
-  { id: 'ry-perfect-ads', client: 'ry', brand: 'Ryze Media', cats: ['youtube', 'ads'], fmt: 'h', yt: '6cLArSssSKQ', dur: '2:33', kind: 'YouTube explainer', year: 2024, star: true,
-    title: 'The simple art of creating highly converting ads', desc: 'A step-by-step breakdown of the ad strategy behind + raised for clients, with motion graphics and on-screen results.', skills: ['Explainer', 'Motion graphics', 'Case study'] },
+  { id: 'ry-scaled-200k', client: 'ry', brand: 'Ryze Media', cats: ['youtube', 'ads'], fmt: 'h', yt: 'qtqKFVSzSjE', dur: '13:32', kind: 'YouTube long-form', year: 2025, star: true,
+    title: 'How we scaled clients to $200K/month with paid ads', desc: 'Case studies and the strategy behind them — results screens, ad examples and motion graphics that make the numbers easy to follow.', skills: ['Case studies', 'Motion graphics', 'Long-form'] },
   { id: 'ry-michael-intro', client: 'ry', brand: 'Ryze Media', cats: ['youtube'], fmt: 'h', gd: '1wtnQpDGy-DqUuOyDEL5D2nFHrIXbf02E', img: 1, prev: 1, kind: 'Course intro', year: 2025,
     title: 'Ryze Media — course introduction', desc: 'Neon number graphics and chapter cards for an organic-content and paid-ads course.', skills: ['Course edit', 'Graphics'] },
   { id: 'ry-testimonial', client: 'ry', brand: 'Great Lakes Dog Training', cats: ['interview'], fmt: 'h', img: 1, prev: 1, dur: '2:42', kind: 'Testimonial', year: 2025, star: true,
