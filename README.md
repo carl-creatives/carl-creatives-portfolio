@@ -17,11 +17,16 @@ _build/                    scripts that regenerate the reel, previews and web cl
 ```
 
 ## Where the videos play from
-To keep the GitHub repository small, most videos stream from **Google Drive** (`gd:` in portfolio.js)
-or **YouTube** (`yt:`). Only the showreel, previews, header loops and a handful of clips live in the repo.
+Every edit plays **inside its own card** (no popups) and shows a silent preview on hover.
+- **1080p files (most edits):** stored in the Cloudflare R2 bucket `carl-portfolio` and served by the Worker
+  `https://carl-videos.cjbelardo-creatives.workers.dev/<id>.mp4` (code in `_build/r2-worker`). Entries with `cdn: 1` in
+  portfolio.js play from there. The bucket's own r2.dev address is blocked by some ISPs, which is why the Worker exists.
+- **YouTube (`yt:`):** Kuya Rap, Mimi's Play Lab, Recruit Society, The Shofs' long-form, Ryze's case study.
+- **In this repo (`assets/video`):** the showreel and a few clips without a Drive master.
 
-**Google Drive files only play for visitors if they are shared as "Anyone with the link — Viewer".**
-Easiest: share the whole *Editing Portfolio* folder that way once; every file inside inherits it.
+To add a video: encode it with `_build/build-r2-videos.ps1` (add a line), upload with `_build/upload-r2.ps1`
+(needs `npx wrangler login` once), then add an entry to portfolio.js with `cdn: 1`.
+Google Drive (`gd:`) is only the fallback/poster source now; Drive limits public downloads, so it can't stream reliably.
 
 ## Adding a video
 1. Upload it to the Editing Portfolio folder on Drive, open it, and copy the id from the link
